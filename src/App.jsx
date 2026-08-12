@@ -1,20 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import * as THREE from 'three';
 
-/* ============================================================
-   THREE.JS HERO — lightweight, correctly composited glass shapes.
-   Perf rules followed here:
-   - Loop only runs while the hero is on screen (IntersectionObserver)
-     and the tab is visible (visibilitychange). No orphaned RAF loops.
-   - Sizing happens after layout settles (double rAF) so shapes don't
-     look distorted/cropped on first paint.
-   - depthWrite: false on every transparent mesh — this is what fixes
-     the "elements look wrong" glitching: overlapping transparent glass
-     without it fights the depth buffer and produces broken-looking
-     hard edges/holes as shapes cross each other.
-   - Few draw calls: 5 shapes, no per-shape wireframe children, capped
-     pixel ratio, mouse input throttled via rAF instead of raw events.
-   ============================================================ */
+
 function GlassField() {
   const mountRef = useRef(null);
   const sectionRef = useRef(null);
@@ -67,14 +54,13 @@ function GlassField() {
         opacity: 0.16,
         roughness: 0.25,
         metalness: 0.1,
-        depthWrite: false, // prevents the transparent-overlap glitching
+        depthWrite: false, 
       });
       const mesh = new THREE.Mesh(geo, material);
       mesh.renderOrder = i;
 
       const scale = 0.6 + Math.random() * 0.7;
       mesh.scale.setScalar(scale);
-      // spread shapes so they don't stack in the same depth band (avoids visual mush)
       const angle = (i / COUNT) * Math.PI * 2;
       mesh.position.set(
         Math.cos(angle) * (2.6 + Math.random() * 1.6),
@@ -145,7 +131,6 @@ function GlassField() {
       raf = null;
     };
 
-    // Only render while the hero is actually visible on screen.
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting && document.visibilityState === 'visible') start();
@@ -161,7 +146,6 @@ function GlassField() {
     };
     document.addEventListener('visibilitychange', handleVisibility);
 
-    // Resize after layout settles (fixes distorted first paint)
     const resize = () => {
       width = mount.clientWidth || 1;
       height = mount.clientHeight || 1;
@@ -194,10 +178,6 @@ function GlassField() {
   );
 }
 
-/* ============================================================
-   Cursor-tracked glass highlight — throttled via rAF so rapid
-   mouse movement doesn't fire a style write every pixel.
-   ============================================================ */
 function useGlassSpot() {
   const pending = useRef(false);
   const onMove = useCallback((e) => {
@@ -216,7 +196,7 @@ function useGlassSpot() {
   return onMove;
 }
 
-/* Scroll-reveal wrapper — IntersectionObserver only, no scroll listener */
+
 function Reveal({ children, className = '', as: Tag = 'div', delay = 0 }) {
   const ref = useRef(null);
   const [inView, setInView] = useState(false);
@@ -244,8 +224,7 @@ function Reveal({ children, className = '', as: Tag = 'div', delay = 0 }) {
   );
 }
 
-/* Thin scroll-progress bar at the very top — single rAF-throttled
-   scroll listener, updates a CSS transform (GPU-cheap, no reflow). */
+
 function ScrollProgress() {
   const barRef = useRef(null);
   useEffect(() => {
@@ -742,7 +721,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* ESTIMATOR */}
       <section id="estimator" className="py-20 max-w-7xl mx-auto px-6 relative z-10">
         <Reveal className="text-center max-w-2xl mx-auto mb-14 space-y-3">
           <span className="text-xs font-mono font-bold text-cyan-400 tracking-widest uppercase chip px-3.5 py-1.5 rounded-full inline-block">TRANSPARENT PRICING CALCULATOR</span>
@@ -818,7 +796,6 @@ export default function App() {
         </Reveal>
       </section>
 
-      {/* PORTFOLIO */}
       <section id="portfolio" className="py-20 border-t border-b border-white/10 relative z-10">
         <div className="max-w-7xl mx-auto px-6">
           <Reveal className="text-center max-w-2xl mx-auto mb-14 space-y-3">
@@ -859,7 +836,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* PROCESS */}
       <section id="process" className="py-20 max-w-7xl mx-auto px-6 relative z-10">
         <Reveal className="text-center max-w-2xl mx-auto mb-14 space-y-3">
           <span className="text-xs font-mono font-bold text-cyan-400 tracking-widest uppercase chip px-3.5 py-1.5 rounded-full inline-block">AGILE METHODOLOGY</span>
@@ -888,7 +864,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* FAQ */}
       <section id="faq" className="py-20 border-t border-b border-white/10 relative z-10">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
@@ -928,7 +903,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* CONTACT */}
       <section id="contact" className="py-20 max-w-7xl mx-auto px-6 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <Reveal className="lg:col-span-5 space-y-6">
@@ -995,7 +969,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* FOOTER */}
       <footer className="border-t border-white/10 pt-16 pb-12 relative z-10">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/10">
