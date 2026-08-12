@@ -1013,7 +1013,6 @@ export default function App() {
         </div>
       </footer>
 
-      {/* MODAL */}
       {consultModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="glass-strong rounded-3xl max-w-lg w-full p-8 relative shadow-2xl">
@@ -1025,7 +1024,7 @@ export default function App() {
               <form className="space-y-4 pt-2" onSubmit={(e) => { e.preventDefault(); setConsultModalOpen(false); alert("Strategy call requested! We'll confirm via email shortly."); }}>
                 <input type="text" placeholder="Your Name" className="w-full bg-[#05070e]/60 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400" required />
                 <input type="email" placeholder="Work Email Address" className="w-full bg-[#05070e]/60 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400" required />
-                <button type="submit" className="shine-btn w-full py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider text-black bg-cyan-400 hover:bg-cyan-300">Confirm Meeting Request 📅</button>
+                <button type="submit" className="shine-btn w-full py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider text-black bg-cyan-400 hover:bg-cyan-300">Confirm Meeting Request</button>
               </form>
             </div>
           </div>
